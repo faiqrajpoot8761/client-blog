@@ -13,16 +13,16 @@ export default async function Home() {
       <section className="bg-gradient-to-b from-indigo-50 to-white py-20 text-center">
         <div className="mx-auto max-w-3xl px-4">
           <h1 className="text-4xl font-extrabold tracking-tight sm:text-6xl">
-            Ideas that move your business forward
+            Explore the Future of Technology
           </h1>
           <p className="mt-5 text-lg text-slate-600">
-            Practical guides, news and insights from our team.
+            Stay updated with the latest technology trends, Artificial Intelligence, digital innovations, smart gadgets, and ideas shaping our future.
           </p>
           <Link
             href="/blog"
             className="mt-8 inline-block rounded-full bg-indigo-600 px-7 py-3 font-semibold text-white hover:bg-indigo-700"
           >
-            Read the blog
+            Explore Blogs →
           </Link>
         </div>
       </section>
