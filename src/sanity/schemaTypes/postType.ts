@@ -11,7 +11,7 @@ export const postType = defineType({
       name: 'title',
       type: 'string',
     }),
-        defineField({
+    defineField({
       name: 'slug',
       type: 'slug',
       options: {
@@ -25,6 +25,21 @@ export const postType = defineType({
       rows: 3,
       description: 'Short summary for blog cards and Google (max 200 characters)',
       validation: (rule) => rule.max(200),
+    }),
+    defineField({
+      name: 'seoTitle',
+      title: 'SEO title (optional)',
+      type: 'string',
+      description: 'Up to 60 characters. Leave empty to use the post title.',
+      validation: (rule) => rule.max(60),
+    }),
+    defineField({
+      name: 'seoDescription',
+      title: 'SEO description (optional)',
+      type: 'text',
+      rows: 2,
+      description: 'Up to 160 characters. Leave empty to use the excerpt.',
+      validation: (rule) => rule.max(160),
     }),
     defineField({
       name: 'author',
@@ -42,8 +57,8 @@ export const postType = defineType({
           name: 'alt',
           type: 'string',
           title: 'Alternative text',
-        })
-      ]
+        }),
+      ],
     }),
     defineField({
       name: 'categories',

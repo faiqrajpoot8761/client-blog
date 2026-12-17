@@ -23,16 +23,24 @@ export async function generateMetadata({
   const post = await client.fetch(POST_QUERY, { slug })
   if (!post) return {}
 
+  const title = post.seoTitle || post.title
+  const description = post.seoDescription || post.excerpt
+  const image = post.mainImage?.asset
+    ? [urlFor(post.mainImage).width(1200).height(630).url()]
+    : []
+
   return {
-    title: post.title,
-    description: post.excerpt,
+    title,
+    description,
+    alternates: { canonical: `/blog/${slug}` },
     openGraph: {
-      title: post.title,
-      description: post.excerpt,
-      images: post.mainImage?.asset
-        ? [urlFor(post.mainImage).width(1200).height(630).url()]
-        : [],
+      type: 'article',
+      title,
+      description,
+      publishedTime: post.publishedAt,
+      images: image,
     },
+    twitter: { card: 'summary_large_image', title, description, images: image },
   }
 }
 
@@ -45,6 +53,7 @@ const components = {
           alt={value.alt || ''}
           width={1200}
           height={700}
+          unoptimized
           className="my-8 h-auto w-full rounded-xl"
         />
       ) : null,
@@ -60,8 +69,27 @@ export default async function PostPage({
   const post = await client.fetch(POST_QUERY, { slug })
   if (!post) notFound()
 
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.excerpt,
+    datePublished: post.publishedAt,
+    author: { '@type': 'Person', name: post.author?.name },
+    image: post.mainImage?.asset
+      ? urlFor(post.mainImage).width(1200).height(630).url()
+      : undefined,
+    mainEntityOfPage: `${siteUrl}/blog/${slug}`,
+  }
+
   return (
     <article className="mx-auto max-w-3xl px-4 py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       <Link href="/blog" className="text-sm font-medium text-indigo-600 hover:underline">
         ← Back to blog
       </Link>
@@ -84,6 +112,7 @@ export default async function PostPage({
           width={1200}
           height={630}
           priority
+          unoptimized
           className="mt-8 h-auto w-full rounded-2xl"
         />
       )}
