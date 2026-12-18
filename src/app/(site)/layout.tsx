@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import { Analytics } from '@vercel/analytics/next'
+
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -18,6 +20,8 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <footer className="mt-16 border-t py-8 text-center text-sm text-slate-500">
         © {new Date().getFullYear()} Tech Blogs. All rights reserved.
       </footer>
+      <Analytics />
     </>
   )
+  
 }
