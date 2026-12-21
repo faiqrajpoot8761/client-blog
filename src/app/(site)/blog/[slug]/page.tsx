@@ -90,9 +90,25 @@ export default async function PostPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <Link href="/blog" className="text-sm font-medium text-indigo-600 hover:underline">
-        ← Back to blog
-      </Link>
+      <Link
+  href="/blog"
+  className="group inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700"
+>
+  <svg
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 20 20"
+    fill="currentColor"
+    className="h-4 w-4 transition-transform group-hover:-translate-x-1"
+    aria-hidden="true"
+  >
+    <path
+      fillRule="evenodd"
+      d="M17 10a.75.75 0 0 1-.75.75H5.612l4.158 3.96a.75.75 0 1 1-1.04 1.08l-5.5-5.25a.75.75 0 0 1 0-1.08l5.5-5.25a.75.75 0 1 1 1.04 1.08L5.612 9.25H16.25A.75.75 0 0 1 17 10Z"
+      clipRule="evenodd"
+    />
+  </svg>
+  Back to blog
+</Link>
 
       {post.categories?.[0] && (
         <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-indigo-600">
@@ -101,9 +117,11 @@ export default async function PostPage({
       )}
       <h1 className="mt-2 text-3xl font-extrabold leading-tight sm:text-5xl">{post.title}</h1>
       <p className="mt-4 text-sm text-slate-500">
-        By {post.author?.name} ·{' '}
-        {new Date(post.publishedAt).toLocaleDateString('en-GB', { dateStyle: 'long' })}
-      </p>
+  By {post.author?.name}
+  {post.publishedAt && (
+    <> · {new Date(post.publishedAt).toLocaleDateString('en-GB', { dateStyle: 'long' })}</>
+  )}
+</p>
 
       {post.mainImage?.asset && (
         <Image
